@@ -4,7 +4,7 @@
  *
  * Two hosts, one register model ($C080 + slot*$10, spec section 1):
  *   - IIgs (ORCA/C): the slot I/O lives in bank $E0; a 32-bit long cast to a
- *     far volatile pointer is the working pattern from gs/cogstest.c.
+ *     far volatile pointer is the pattern that works.
  *   - 8-bit Apple II (cc65, __CC65__): a flat 16-bit address space, so the
  *     same softswitches are reached at plain $C080 with a 16-bit pointer.
  * Register reads must be side-effect free on the card (spec section 1), which

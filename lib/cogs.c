@@ -647,7 +647,7 @@ int cogs_json_get(cogs *c, cogs_u8 sock, const char *path,
 int cogs_wifi_join(cogs *c, const char *ssid, const char *psk, cogs_u8 *result)
 {
     /* Scratch lives in static storage, not on the stack: the same reason the
-     * HTTP/JSON paths use static buffers. A Classic Desk Accessory (cogscda)
+     * HTTP/JSON paths use static buffers. A Classic Desk Accessory
      * runs on a tiny stack, and a 160-byte frame buffer on top of the caller's
      * locals overran it and wedged the join. The lib is single-threaded /
      * non-reentrant, so a shared static buffer is safe here. */
@@ -1070,8 +1070,7 @@ int cogs_prefs_set(cogs *c, const cogs_u8 *data, cogs_u8 len, cogs_u8 *result)
 /* ---- link layer ----------------------------------------------------------
  * LINK_OPEN ($40 -> $C0) puts the card in NIC mode; LINK_FRAME ($41) is a
  * fire-and-forget outbound frame; LINK_CLOSE ($42 -> $C2) leaves NIC mode.
- * Replies follow the universal 0x80|opcode rule (the spec's draft $C4/$C5 were
- * a numbering slip - see spec/cogs-spec-v0.6-notes.md). Inbound frames are not
+ * Replies follow the universal 0x80|opcode rule. Inbound frames are not
  * polled here; they surface as $96 events via cogs_poll_event. */
 int cogs_link_open(cogs *c, cogs_u8 mode, cogs_u8 *result)
 {

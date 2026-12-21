@@ -16,8 +16,8 @@
  *     (cogs_io_stub.c, portable) for development before any hardware or
  *     virtual card exists.
  *
- * Contract: spec/cogs-spec-v0.6.md. Opcodes/errors below mirror it and the
- * firmware's commands.h exactly; when the spec bumps, this header bumps.
+ * Opcodes and errors below are the card's protocol, as in the CoGS Technical
+ * Reference (a2cogs.com/docs); when the protocol bumps, this header bumps.
  *
  * Portability notes (ORCA/C is C89, int is 16-bit):
  *   - Declarations go at the top of each block; no line (//) comments.
@@ -102,7 +102,7 @@ typedef unsigned long cogs_u32;   /* 32 bits on both ORCA/C and host     */
  * spec section 12. The card forwards raw frames between the host stack and the
  * radio; inbound frames arrive as COGS_EV_LINK_FRAME ($96) events. Replies
  * follow the universal 0x80|opcode convention (LINK_OPEN -> $C0,
- * LINK_CLOSE -> $C2); see the v0.6 notes erratum. LINK_FRAME is fire-and-forget
+ * LINK_CLOSE -> $C2). LINK_FRAME is fire-and-forget
  * (no reply). */
 #define COGS_OP_LINK_OPEN   0x40
 #define COGS_OP_LINK_FRAME  0x41
@@ -120,8 +120,8 @@ typedef unsigned long cogs_u32;   /* 32 bits on both ORCA/C and host     */
 #define COGS_OP_VOL_CLOSE   0x52
 
 /* Boot/default volume URL persisted in the card's NV (fw 0.14). The slot ROM
- * mounts handle 0 from this URL with no URL on the wire, so the CDA / SoftAP
- * page set it once and boot-from-card + zero-software mount just work.
+ * mounts handle 0 from this URL with no URL on the wire, so it is set once
+ * and the card mounts it at boot with no software on the Apple.
  * VOL_URL_SET -> $D3 (payload url_len(1) + url; url_len 0 clears it),
  * VOL_URL_GET -> $D4 (reply url_len(1) + url). Probed by COGS_ERR_PROTO. */
 #define COGS_OP_VOL_URL_SET 0x53
